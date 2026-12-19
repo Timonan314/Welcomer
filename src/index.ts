@@ -26,6 +26,12 @@ const app = new App({
         await say(`:true_compressed:`)
     });
 
+    app.command('/anon-annoy-drew', async ({ command, ack, respond }) => {
+      await ack();
+
+      await respond(`<@U096NV7RV1R>`);
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
