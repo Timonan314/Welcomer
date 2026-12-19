@@ -16,8 +16,17 @@ const app = new App({
         }
     });
 
+    app.event('member_left_channel', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`bye <@${event.user}> :byee:`)
+        }
+    });
+
+    app.message('normie is a catboy', async ({ message, say }) => {
+        await say(`:true_compressed:`)
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
 })();
-
